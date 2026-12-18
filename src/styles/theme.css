@@ -1,0 +1,152 @@
+:root {
+  /* LEO Garments Brand Palette */
+  --leo-primary: #193B32;
+  --leo-primary-hover: #122B24;
+  --leo-secondary: #E6DED0;
+  --leo-accent: #BD6749;
+  --leo-accent-hover: #A45438;
+  --leo-dark-bg: #171B19;
+  --leo-main-bg: #FAF9F6;
+  --leo-secondary-bg: #F0ECE5;
+  --leo-text-primary: #202421;
+  --leo-text-secondary: #69736C;
+  --leo-border: #DCD8CF;
+  --leo-highlight: #DDE8DF;
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1440px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Mandatory Legendary One Attribution Gradient (Independent of Brand Palette) */
+  --legendary-one-gradient: linear-gradient(90deg, #0066E6 0%, #22C8F4 28%, #65D6B1 55%, #91D66A 78%, #C9EE48 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--leo-main-bg);
+  color: var(--leo-text-primary);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Editorial Container */
+.atelier-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3.2vw, 3.5rem);
+  padding-right: clamp(1rem, 3.2vw, 3.5rem);
+}
+
+/* Consistent Section Vertical Rhythm: 48-72px mobile, 100-140px desktop */
+.section-rhythm {
+  padding-top: clamp(3.25rem, 7.5vw, 7.75rem);
+  padding-bottom: clamp(3.25rem, 7.5vw, 7.75rem);
+}
+
+.section-rhythm-compact {
+  padding-top: clamp(2.75rem, 5.5vw, 5.5rem);
+  padding-bottom: clamp(2.75rem, 5.5vw, 5.5rem);
+}
+
+/* Responsive Editorial Typography */
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.6vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.3vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.heading-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.2;
+}
+
+/* Subtle Stitching-Inspired Hairline Rules */
+.stitch-rule {
+  border-top: 1px dashed var(--leo-border);
+}
+
+.stitch-rule-dark {
+  border-top: 1px dashed rgba(230, 222, 208, 0.25);
+}
+
+.stitch-border-frame {
+  position: relative;
+}
+
+.stitch-border-frame::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(220, 216, 207, 0.65);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--leo-accent);
+  outline-offset: 3px;
+}
+
+/* Legendary One Attribution Gradient Text */
+.legendary-one-link {
+  color: #22C8F4;
+  background-image: var(--legendary-one-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.legendary-one-link:hover,
+.legendary-one-link:focus-visible {
+  opacity: 0.9;
+  filter: brightness(1.08);
+}
+
+.legendary-one-link:focus-visible {
+  outline: 2px solid #22C8F4;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
